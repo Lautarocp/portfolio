@@ -319,6 +319,7 @@
 .tab { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:8px 12px; border:2px solid #1c1713; background:transparent; color:#1c1713; transition:background 0.15s ease,color 0.15s ease; }
 .tab.active { background:#1c1713; color:#f2ece0; }
 [hidden] { display:none !important; }
+[data-variant] { animation:paneIn 0.35s ease both; }
 #pane > [data-pane] { min-height:100%; display:flex; flex-direction:column; justify-content:center; }
 #pane > [data-pane] > section { width:100%; }
 @media (max-width:640px) {
@@ -329,6 +330,8 @@
   body > div > header > nav .tab { flex:none; }
   body > div > footer > div { padding:10px 16px !important; }
   body > div > footer > div > span:nth-child(2) { display:none; }
+  .vbar { padding:12px 20px !important; }
+  .vbar .vlabel { display:none; }
 }
 .h0:hover{background:#c65a2e !important; border-color:#c65a2e !important; color:#f2ece0 !important}
 .h1:hover{transform:translate(2px,2px) !important; box-shadow:3px 3px 0 #1c1713 !important}
@@ -395,7 +398,7 @@
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;border:2px solid #1c1713;background:#1c1713;gap:2px;box-shadow:8px 8px 0 #e0a92a;min-width:0">
           <div style="background:#f2ece0;padding:24px 20px">
-            <div style="font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1">6</div>
+            <div style="font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1">5</div>
             <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;margin-top:6px">Projects shipped</div>
           </div>
           <div style="background:#f2ece0;padding:24px 20px">
@@ -418,7 +421,7 @@
       <section style="max-width:1200px;margin:0 auto;padding:48px 24px 72px;animation:paneIn 0.4s ease both">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid #1c1713;padding-bottom:16px;margin-bottom:40px">
           <h2 style="font-family:'Archivo Black',sans-serif;font-size:clamp(32px,5vw,56px);text-transform:uppercase;letter-spacing:-0.02em;margin:0">What I've built</h2>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">06 projects</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">05 projects</span>
         </div>
 
         <article style="border:2px solid #1c1713;background:#f2ece0;box-shadow:10px 10px 0 #1c1713;margin-bottom:40px">
@@ -498,10 +501,50 @@
           </div>
         </article>
 
-        <article style="border:2px solid #1c1713;background:#f2ece0;box-shadow:10px 10px 0 #1c1713;margin-bottom:40px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#e0a92a;border-bottom:2px solid #1c1713;padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase">
-            <span>Project 03</span><span>GraphQL</span>
+        <article id="tierlist" style="border:2px solid #1c1713;background:#f2ece0;box-shadow:10px 10px 0 #1c1713;margin-bottom:40px">
+          <div data-vhead style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#c65a2e;color:#f2ece0;border-bottom:2px solid #1c1713;padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;transition:background 0.3s ease,color 0.3s ease">
+            <span>Project 03</span><span data-vlabel>Realtime · 2 versions</span>
           </div>
+          <div class="vbar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:2px solid #1c1713;padding:14px 28px">
+            <span class="vlabel" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin-right:6px">Version</span>
+            <button type="button" class="tab active" data-v="live">v1 · Live</button>
+            <button type="button" class="tab" data-v="gql">v2 · GraphQL</button>
+          </div>
+          <div data-variant="live">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;padding:32px 28px">
+            <div style="min-width:0">
+              <h3 style="font-family:'Archivo Black',sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.02;text-transform:uppercase;margin:0 0 10px">Tier List Live</h3>
+              <p style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 16px;color:#5a4a3c">Interactive tier list for streamers</p>
+              <p style="font-size:16px;line-height:1.6;margin:0;text-wrap:pretty">Built for live streaming: the streamer drags items into tiers while the audience votes blind in real time. When an item is dropped, the vote breakdown animates in. Zero-database architecture — all state lives in memory and Redis. Deployed on Render with a warm-up gate for free-tier cold starts.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">React 18</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">NestJS</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">TypeScript</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">Redis</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">Socket.io</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">Docker</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+                <a class="h5" href="https://tierlist-frontend-d60w.onrender.com" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#1c1713;color:#f2ece0;padding:11px 18px;border:2px solid #1c1713">Live demo ↗</a>
+                <a class="h6" href="https://github.com/Lautarocp/tierlist-live" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:2px solid #1c1713;padding:11px 18px">View code ↗</a>
+              </div>
+            </div>
+            
+              <div style="border-left:2px solid #1c1713;padding-left:28px;min-width:0">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px">Highlights</div>
+                <ul style="list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px;line-height:1.45">
+                  <li>→ Blind voting via WebSockets + Redis pub/sub</li>
+                  <li>→ Drag-and-drop tier list with reveal animation</li>
+                  <li>→ Image uploads processed in-memory with Sharp</li>
+                  <li>→ Session codes — no accounts needed</li>
+                  <li>→ i18n ES / EN toggle</li>
+                  <li>→ Stateless backend — survives Render restarts</li>
+                </ul>
+              </div>
+            
+          </div>
+          </div>
+          <div data-variant="gql" hidden>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;padding:32px 28px">
             <div style="min-width:0">
               <h3 style="font-family:'Archivo Black',sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.02;text-transform:uppercase;margin:0 0 10px">Tier List GraphQL</h3>
@@ -535,49 +578,12 @@
               </div>
             
           </div>
-        </article>
-
-        <article style="border:2px solid #1c1713;background:#f2ece0;box-shadow:10px 10px 0 #1c1713;margin-bottom:40px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#c65a2e;color:#f2ece0;border-bottom:2px solid #1c1713;padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase">
-            <span>Project 04</span><span>Realtime</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;padding:32px 28px">
-            <div style="min-width:0">
-              <h3 style="font-family:'Archivo Black',sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.02;text-transform:uppercase;margin:0 0 10px">Tier List Live</h3>
-              <p style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 16px;color:#5a4a3c">Interactive tier list for streamers</p>
-              <p style="font-size:16px;line-height:1.6;margin:0;text-wrap:pretty">Built for live streaming: the streamer drags items into tiers while the audience votes blind in real time. When an item is dropped, the vote breakdown animates in. Zero-database architecture — all state lives in memory and Redis. Deployed on Render with a warm-up gate for free-tier cold starts.</p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">React 18</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">NestJS</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">TypeScript</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">Redis</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">Socket.io</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1.5px solid #1c1713;padding:5px 9px">Docker</span>
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
-                <a class="h5" href="https://tierlist-frontend-d60w.onrender.com" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#1c1713;color:#f2ece0;padding:11px 18px;border:2px solid #1c1713">Live demo ↗</a>
-                <a class="h6" href="https://github.com/Lautarocp/tierlist-live" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:2px solid #1c1713;padding:11px 18px">View code ↗</a>
-              </div>
-            </div>
-            
-              <div style="border-left:2px solid #1c1713;padding-left:28px;min-width:0">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px">Highlights</div>
-                <ul style="list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px;line-height:1.45">
-                  <li>→ Blind voting via WebSockets + Redis pub/sub</li>
-                  <li>→ Drag-and-drop tier list with reveal animation</li>
-                  <li>→ Image uploads processed in-memory with Sharp</li>
-                  <li>→ Session codes — no accounts needed</li>
-                  <li>→ i18n ES / EN toggle</li>
-                  <li>→ Stateless backend — survives Render restarts</li>
-                </ul>
-              </div>
-            
           </div>
         </article>
 
         <article style="border:2px solid #1c1713;background:#f2ece0;box-shadow:10px 10px 0 #1c1713;margin-bottom:40px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#2f6e6a;color:#f2ece0;border-bottom:2px solid #1c1713;padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase">
-            <span>Project 05</span><span>In production</span>
+            <span>Project 04</span><span>In production</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;padding:32px 28px">
             <div style="min-width:0">
@@ -613,7 +619,7 @@
 
         <article style="border:2px solid #1c1713;background:#f2ece0;box-shadow:10px 10px 0 #1c1713">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#e0a92a;border-bottom:2px solid #1c1713;padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase">
-            <span>Project 06</span><span>Embedded · Open source</span>
+            <span>Project 05</span><span>Embedded · Open source</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;padding:32px 28px">
             <div style="min-width:0">
@@ -838,6 +844,22 @@
     if (next < 0 || next >= TABS.length) return;
     go(TABS[next], down ? "top" : "bottom");
   }, { passive: true });
+
+  var tl = document.getElementById("tierlist");
+  if (tl) {
+    var VH = { live: ["#c65a2e", "#f2ece0", "Realtime · 2 versions"], gql: ["#e0a92a", "#1c1713", "GraphQL · 2 versions"] };
+    var vbtns = tl.querySelectorAll("[data-v]");
+    Array.prototype.forEach.call(vbtns, function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-v");
+        Array.prototype.forEach.call(vbtns, function (x) { x.classList.toggle("active", x === b); });
+        Array.prototype.forEach.call(tl.querySelectorAll("[data-variant]"), function (d) { d.hidden = d.getAttribute("data-variant") !== v; });
+        var h = tl.querySelector("[data-vhead]");
+        h.style.background = VH[v][0]; h.style.color = VH[v][1];
+        tl.querySelector("[data-vlabel]").textContent = VH[v][2];
+      });
+    });
+  }
 
   go(location.hash.slice(1), "top", false);
 })();
